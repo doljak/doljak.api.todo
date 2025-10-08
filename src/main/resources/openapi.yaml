@@ -1,0 +1,204 @@
+openapi: 3.0.1
+info:
+  title: Doljak Todo API
+  version: 1.0.0
+  description: API de tarefas.
+
+servers:
+  - url: /api/v1
+    description: Servidor local
+
+tags:
+  - name: Todos
+    description: Operações com tarefas
+
+paths:
+  /todos:
+    get:
+      tags: [Todos]
+      summary: Lista todos os registros
+      parameters:
+        - in: query
+          name: userId
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: done
+          schema:
+            type: boolean
+        - in: query
+          name: includeDeleted
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Lista retornada
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Todo'
+    post:
+      tags: [Todos]
+      summary: Cria uma nova tarefa
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTodoRequest'
+      responses:
+        '201':
+          description: Criado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '400':
+          description: Requisição inválida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /todos/{id}:
+    get:
+      tags: [Todos]
+      summary: Obtém tarefa por ID
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '404':
+          description: Não encontrado
+    patch:
+      tags: [Todos]
+      summary: Atualiza parcialmente uma tarefa
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchTodoRequest'
+      responses:
+        '200':
+          description: Atualizado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Todo'
+        '404':
+          description: Não encontrado
+    delete:
+      tags: [Todos]
+      summary: Remove (hard ou soft) uma tarefa
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+            format: int64
+        - in: query
+          name: hard
+          schema:
+            type: boolean
+      responses:
+        '204':
+          description: Removido
+        '404':
+          description: Não encontrado
+
+components:
+  schemas:
+    Todo:
+      type: object
+      required:
+        - id
+        - compromisse
+        - done
+        - user_id
+      properties:
+        id:
+          type: integer
+          format: int64
+        compromisse:
+          type: string
+          example: Reunião de planejamento
+        description:
+          type: string
+          example: Reunião semanal de planejamento com equipe
+        done:
+          type: boolean
+          default: false
+        deleted_flag:
+          type: boolean
+          default: false
+        user_id:
+          type: integer
+          format: int64
+          example: 1001
+        dates:
+          $ref: '#/components/schemas/TodoDates'
+    CreateTodoRequest:
+      type: object
+      required:
+        - compromisse
+        - user_id
+      properties:
+        compromisse:
+          type: string
+        description:
+          type: string
+        user_id:
+          type: integer
+          format: int64
+        done:
+          type: boolean
+          default: false
+    PatchTodoRequest:
+      type: object
+      properties:
+        compromisse:
+          type: string
+        description:
+          type: string
+        done:
+          type: boolean
+    TodoDates:
+      type: object
+      properties:
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time
+        finishedAt:
+          type: string
+          format: date-time
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
