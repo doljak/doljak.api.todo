@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.doljak</groupId>
-	<artifactId>todolist</artifactId>
-	<version>0.0.1</version>
-	<name>doljak-todolist</name>
+	<artifactId>todolist_demo</artifactId>
+	<version>0.0.2</version>
+	<name>doljak-todolist_demo</name>
 	<description>Simple Todo List</description>
 	<url/>
 	<licenses>
@@ -148,9 +148,9 @@
 						<configuration>
 							<inputSpec>${project.basedir}/src/main/resources/openapi.yaml</inputSpec>
 							<generatorName>spring</generatorName>
-							<apiPackage>com.doljak.todolist.api</apiPackage>
-							<modelPackage>com.doljak.todolist.model</modelPackage>
-							<invokerPackage>com.doljak.todolist</invokerPackage>
+							<apiPackage>com.doljak.todolist_demo.api</apiPackage>
+							<modelPackage>com.doljak.todolist_demo.model</modelPackage>
+							<invokerPackage>com.doljak.todolist_demo</invokerPackage>
 							<library>spring-boot</library>
 							<generateSupportingFiles>false</generateSupportingFiles>
 							<configOptions>

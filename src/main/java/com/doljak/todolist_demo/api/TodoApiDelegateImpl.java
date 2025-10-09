@@ -1,7 +1,7 @@
 package com.doljak.todolist_demo.api;
 
-import com.doljak.todolist.api.TodosApi;
-import com.doljak.todolist.model.Todo;
+import com.doljak.todolist_demo.api.TodosApi;
+import com.doljak.todolist_demo.model.Todo;
 import com.doljak.todolist_demo.application.dto.TodoDTO;
 import com.doljak.todolist_demo.application.mapper.TodoMapper;
 import com.doljak.todolist_demo.infra.persistence.repository.adapter.TodoRepositoryAdapter;

@@ -1,7 +1,7 @@
 package com.doljak.todolist_demo.application.mapper;
 
-import com.doljak.todolist.model.Todo;
-import com.doljak.todolist.model.TodoDates;
+import com.doljak.todolist_demo.model.Todo;
+import com.doljak.todolist_demo.model.TodoDates;
 import com.doljak.todolist_demo.application.dto.TodoDTO;
 import com.doljak.todolist_demo.application.dto.TodoDatesDTO;
 import com.doljak.todolist_demo.infra.persistence.entity.TodoEntity;
