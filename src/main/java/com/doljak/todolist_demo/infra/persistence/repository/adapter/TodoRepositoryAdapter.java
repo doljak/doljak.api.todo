@@ -7,6 +7,7 @@ import com.doljak.todolist_demo.infra.persistence.entity.TodoEntity;
 import com.doljak.todolist_demo.infra.persistence.repository.TodoJpaRepository;
 import com.doljak.todolist_demo.model.Todo;
 import jakarta.persistence.EntityNotFoundException;
+import org.hibernate.query.Order;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
@@ -43,7 +44,7 @@ public class TodoRepositoryAdapter implements TodoRepositoryPort {
             spec = spec.and((root, q, cb) -> cb.isFalse(root.get("deletedFlag")));
         }
 
-        var entities = jpa.findAll(spec, Sort.by("id"));
+        var entities = jpa.findAll(spec, Sort.by(Sort.Direction.DESC, "id"));
         List<TodoDTO> list = entities.stream().map(todoMapper::toDomain).toList();
         return list;
     }

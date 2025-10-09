@@ -1,5 +1,7 @@
 package com.doljak.todolist_demo.application.mapper;
 
+import com.doljak.todolist_demo.application.dto.CreateTodoRequestDTO;
+import com.doljak.todolist_demo.model.CreateTodoRequest;
 import com.doljak.todolist_demo.model.Todo;
 import com.doljak.todolist_demo.model.TodoDates;
 import com.doljak.todolist_demo.application.dto.TodoDTO;
@@ -61,5 +63,24 @@ public class TodoMapper {
         todoEntity.setUserId(todo.getUserId());
         todoEntity.setFinishedAt(todo.getDates().getFinishedAt());
         return todoEntity;
+    }
+
+    public TodoEntity toCompleteEntity(CreateTodoRequestDTO createTodoRequestDTO) {
+        TodoEntity todoEntity = new TodoEntity();
+        todoEntity.setCompromisse(createTodoRequestDTO.getCompromisse());
+        todoEntity.setDescription(createTodoRequestDTO.getDescription());
+        todoEntity.setUserId(createTodoRequestDTO.getUserId());
+        todoEntity.setDone(createTodoRequestDTO.getDone() != null ? createTodoRequestDTO.getDone() : Boolean.FALSE);
+        todoEntity.setDeletedFlag(Boolean.FALSE);
+        return todoEntity;
+    }
+
+    public CreateTodoRequestDTO toCreateDto(CreateTodoRequest createTodoRequest) {
+        CreateTodoRequestDTO dto = new CreateTodoRequestDTO();
+        dto.setCompromisse(createTodoRequest.getCompromisse());
+        dto.setDescription(createTodoRequest.getDescription());
+        dto.setUserId(createTodoRequest.getUserId());
+        dto.setDone(createTodoRequest.getDone());
+        return dto;
     }
 }

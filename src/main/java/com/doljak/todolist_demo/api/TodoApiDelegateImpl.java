@@ -1,6 +1,9 @@
 package com.doljak.todolist_demo.api;
 
 import com.doljak.todolist_demo.api.TodosApi;
+import com.doljak.todolist_demo.application.dto.CreateTodoRequestDTO;
+import com.doljak.todolist_demo.infra.persistence.entity.TodoEntity;
+import com.doljak.todolist_demo.model.CreateTodoRequest;
 import com.doljak.todolist_demo.model.Todo;
 import com.doljak.todolist_demo.application.dto.TodoDTO;
 import com.doljak.todolist_demo.application.mapper.TodoMapper;
@@ -37,4 +40,26 @@ public class TodoApiDelegateImpl implements TodosApi {
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
+    @Override
+    public ResponseEntity<Todo> todosPost(CreateTodoRequest createTodoRequest) {
+        CreateTodoRequestDTO createTodoRequestDTO = todoMapper.toCreateDto(createTodoRequest);
+        TodoEntity entity = todoMapper.toCompleteEntity(createTodoRequestDTO);
+        TodoDTO todoDTO = todoMapper.toDomain(entity);
+        TodoDTO saved = todoRepositoryAdapter.save(todoDTO);
+        Todo response = todoMapper.toApi(saved);
+        return ResponseEntity.ok(response);
+    }
+
+    @Override
+    public ResponseEntity<Void> todosIdDelete(Long id, Boolean hard) {
+        if (Boolean.TRUE.equals(hard)) {
+            todoRepositoryAdapter.deleteHard(id);
+        } else {
+            todoRepositoryAdapter.markDeleted(id);
+        }
+        System.out.println("Deleted todo with id: " + id + ", hard: " + hard);
+        return ResponseEntity.noContent().build();
+    }
 }
+
