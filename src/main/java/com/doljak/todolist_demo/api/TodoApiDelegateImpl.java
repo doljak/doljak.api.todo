@@ -2,8 +2,10 @@ package com.doljak.todolist_demo.api;
 
 import com.doljak.todolist_demo.api.TodosApi;
 import com.doljak.todolist_demo.application.dto.CreateTodoRequestDTO;
+import com.doljak.todolist_demo.application.dto.PatchTodoRequestDTO;
 import com.doljak.todolist_demo.infra.persistence.entity.TodoEntity;
 import com.doljak.todolist_demo.model.CreateTodoRequest;
+import com.doljak.todolist_demo.model.PatchTodoRequest;
 import com.doljak.todolist_demo.model.Todo;
 import com.doljak.todolist_demo.application.dto.TodoDTO;
 import com.doljak.todolist_demo.application.mapper.TodoMapper;
@@ -61,5 +63,35 @@ public class TodoApiDelegateImpl implements TodosApi {
         System.out.println("Deleted todo with id: " + id + ", hard: " + hard);
         return ResponseEntity.noContent().build();
     }
+
+    @Override
+    public ResponseEntity<Todo> todosIdPatch(Long id, PatchTodoRequest patchTodoRequest) {
+        PatchTodoRequestDTO patchTodoRequestDTO = todoMapper.toPatchDto(patchTodoRequest);
+        var content = todoRepositoryAdapter.findById(id);
+        if(content.isPresent()) {
+            TodoDTO todoDTO = content.get();
+            if (patchTodoRequestDTO.getCompromisse() != null) {
+                todoDTO.setCompromisse(patchTodoRequestDTO.getCompromisse());
+            }
+            if (patchTodoRequestDTO.getDescription() != null) {
+                todoDTO.setDescription(patchTodoRequestDTO.getDescription());
+            }
+            if (patchTodoRequestDTO.getDone() != null) {
+                todoDTO.setDone(patchTodoRequestDTO.getDone());
+                if (Boolean.TRUE.equals(patchTodoRequestDTO.getDone())) {
+                    todoDTO.getDates().setFinishedAt(java.time.OffsetDateTime.now());
+                } else {
+                    todoDTO.getDates().setFinishedAt(null);
+                }
+            }
+            TodoDTO updated = todoRepositoryAdapter.save(todoDTO);
+            Todo response = todoMapper.toApi(updated);
+            return ResponseEntity.ok(response);
+        }
+
+        return ResponseEntity.notFound().build();
+    }
+
+
 }
 

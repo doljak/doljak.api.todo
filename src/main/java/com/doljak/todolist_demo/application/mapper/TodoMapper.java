@@ -1,7 +1,9 @@
 package com.doljak.todolist_demo.application.mapper;
 
 import com.doljak.todolist_demo.application.dto.CreateTodoRequestDTO;
+import com.doljak.todolist_demo.application.dto.PatchTodoRequestDTO;
 import com.doljak.todolist_demo.model.CreateTodoRequest;
+import com.doljak.todolist_demo.model.PatchTodoRequest;
 import com.doljak.todolist_demo.model.Todo;
 import com.doljak.todolist_demo.model.TodoDates;
 import com.doljak.todolist_demo.application.dto.TodoDTO;
@@ -82,5 +84,13 @@ public class TodoMapper {
         dto.setUserId(createTodoRequest.getUserId());
         dto.setDone(createTodoRequest.getDone());
         return dto;
+    }
+
+    public PatchTodoRequestDTO toPatchDto(PatchTodoRequest patchTodoRequest) {
+        PatchTodoRequestDTO patchTodoRequestDTO = new PatchTodoRequestDTO();
+        patchTodoRequestDTO.setCompromisse(patchTodoRequest.getCompromisse());
+        patchTodoRequestDTO.setDescription(patchTodoRequest.getDescription());
+        patchTodoRequestDTO.setDone(patchTodoRequest.getDone());
+        return patchTodoRequestDTO;
     }
 }
