@@ -28,6 +28,13 @@ public class TodoApiDelegateImpl implements TodosApi {
                 .map(todoMapper::toApi)
                 .toList();
         return ResponseEntity.ok(response);
+    }
 
+    @Override
+    public ResponseEntity<Todo> todosIdGet(Long id) {
+        return todoRepositoryAdapter.findById(id)
+                .map(todoMapper::toApi)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
     }
 }

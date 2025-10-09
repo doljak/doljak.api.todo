@@ -28,19 +28,19 @@ public class TodoMapper {
         return todoDTO;
     }
 
-    public Todo toApi(TodoDTO e) {
+    public Todo toApi(TodoDTO todoDTO) {
         Todo todo = new Todo();
-        todo.setId(e.getId());
-        todo.setCompromisse(e.getCompromisse());
-        todo.setDescription(e.getDescription());
-        todo.setDone(Boolean.TRUE.equals(e.isDone()));
-        todo.setDeletedFlag(Boolean.TRUE.equals(e.isDeletedFlag()));
-        todo.setUserId(e.getUserId());
+        todo.setId(todoDTO.getId());
+        todo.setCompromisse(todoDTO.getCompromisse());
+        todo.setDescription(todoDTO.getDescription());
+        todo.setDone(Boolean.TRUE.equals(todoDTO.isDone()));
+        todo.setDeletedFlag(Boolean.TRUE.equals(todoDTO.isDeletedFlag()));
+        todo.setUserId(todoDTO.getUserId());
 
         TodoDates dates= new TodoDates();
-        dates.setCreatedAt(e.getDates().getCreatedAt());
-        dates.setUpdatedAt(e.getDates().getUpdatedAt());
-        dates.setFinishedAt(e.getDates().getFinishedAt());
+        dates.setCreatedAt(todoDTO.getDates().getCreatedAt());
+        dates.setUpdatedAt(todoDTO.getDates().getUpdatedAt());
+        dates.setFinishedAt(todoDTO.getDates().getFinishedAt());
         todo.setDates(dates);
 
         return todo;
