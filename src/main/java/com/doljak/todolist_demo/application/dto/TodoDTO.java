@@ -10,7 +10,7 @@ public class TodoDTO {
     private String compromisse;
     private String description;
     private boolean done;
-    private boolean deleted;
+    private boolean deletedFlag;
     private Long userId;
     private TodoDatesDTO dates;
 }

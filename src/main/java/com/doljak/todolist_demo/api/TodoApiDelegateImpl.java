@@ -2,6 +2,8 @@ package com.doljak.todolist_demo.api;
 
 import com.doljak.todolist.api.TodosApi;
 import com.doljak.todolist.model.Todo;
+import com.doljak.todolist_demo.application.dto.TodoDTO;
+import com.doljak.todolist_demo.application.mapper.TodoMapper;
 import com.doljak.todolist_demo.infra.persistence.repository.adapter.TodoRepositoryAdapter;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RestController;
@@ -12,15 +14,20 @@ import java.util.List;
 public class TodoApiDelegateImpl implements TodosApi {
 
     private final TodoRepositoryAdapter todoRepositoryAdapter;
+    private final TodoMapper todoMapper;
 
-    public TodoApiDelegateImpl(TodoRepositoryAdapter todoRepositoryAdapter) {
+    public TodoApiDelegateImpl(TodoRepositoryAdapter todoRepositoryAdapter, TodoMapper todoMapper) {
         this.todoRepositoryAdapter = todoRepositoryAdapter;
+        this.todoMapper = todoMapper;
     }
 
     @Override
     public ResponseEntity<List<Todo>> todosGet(Long userId, Boolean done, Boolean includeDeleted) {
-        var list = todoRepositoryAdapter.findAll(userId, done, includeDeleted == null ? false : includeDeleted);
-        return list;
+        List<TodoDTO> list = todoRepositoryAdapter.findAll(userId, done, includeDeleted == null ? false : includeDeleted);
+        List<Todo> response = list.stream()
+                .map(todoMapper::toApi)
+                .toList();
+        return ResponseEntity.ok(response);
 
     }
 }
