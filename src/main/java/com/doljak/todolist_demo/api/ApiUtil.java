@@ -1,14 +1,28 @@
 package com.doljak.todolist.api;
 
 import org.springframework.web.context.request.NativeWebRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import java.io.IOException;
+import java.io.PrintWriter;
 
 public final class ApiUtil {
+    private ApiUtil() {}
 
-    private ApiUtil() {
-    }
-
-    // Usado pelo código gerado para injetar exemplos nas respostas (opcional).
-    public static void setExampleResponse(NativeWebRequest req, String mediaType, String example) {
-        // Implementação opcional. Pode deixar vazio.
+    public static void setExampleResponse(NativeWebRequest request, String contentType, String example) {
+        if (request == null || contentType == null || example == null) return;
+        HttpServletResponse response = request.getNativeResponse(HttpServletResponse.class);
+        if (response == null) return;
+        try {
+            if (!response.isCommitted()) {
+                response.setCharacterEncoding("UTF-8");
+                response.setContentType(contentType);
+                try (PrintWriter writer = response.getWriter()) {
+                    writer.print(example);
+                    writer.flush();
+                }
+            }
+        } catch (IOException ignored) {
+            // silencioso para não quebrar fluxo
+        }
     }
 }
