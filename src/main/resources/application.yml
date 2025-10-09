@@ -30,5 +30,8 @@ spring:
       path: /api-docs
     swagger-ui:
       path: /swagger-ui.html
+server:
+  servlet:
+    context-path: ${API_CONTEXT_PATH}${API_VERSION}
 
 

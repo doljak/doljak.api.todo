@@ -5,8 +5,8 @@ info:
   description: API de tarefas.
 
 servers:
-  - url: /api/v1
-    description: Servidor local
+  - url: ${API_CONTEXT_PATH API_VERSION}
+    description: primeira versão da API
 
 tags:
   - name: Todos
@@ -15,7 +15,8 @@ tags:
 paths:
   /todos:
     get:
-      tags: [Todos]
+      tags:
+        - Todos
       summary: Lista todos os registros
       parameters:
         - in: query
@@ -41,7 +42,8 @@ paths:
                 items:
                   $ref: '#/components/schemas/Todo'
     post:
-      tags: [Todos]
+      tags:
+        - Todos
       summary: Cria uma nova tarefa
       requestBody:
         required: true
@@ -64,7 +66,8 @@ paths:
                 $ref: '#/components/schemas/Error'
   /todos/{id}:
     get:
-      tags: [Todos]
+      tags:
+        - Todos
       summary: Obtém tarefa por ID
       parameters:
         - in: path
@@ -83,7 +86,8 @@ paths:
         '404':
           description: Não encontrado
     patch:
-      tags: [Todos]
+      tags:
+        - Todos
       summary: Atualiza parcialmente uma tarefa
       parameters:
         - in: path
@@ -108,7 +112,8 @@ paths:
         '404':
           description: Não encontrado
     delete:
-      tags: [Todos]
+      tags:
+        - Todos
       summary: Remove (hard ou soft) uma tarefa
       parameters:
         - in: path
